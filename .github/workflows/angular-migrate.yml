@@ -38,24 +38,22 @@ jobs:
           node-version: 20.19.0
           cache: npm
 
-      - name: Install current dependencies
-        run: npm ci
-
-      - name: Install Angular 18 packages without invoking the latest CLI
+      - name: Set Angular 18 dependency versions
         run: |
-          npm install \
-            @angular/animations@^18 \
-            @angular/common@^18 \
-            @angular/compiler@^18 \
-            @angular/core@^18 \
-            @angular/forms@^18 \
-            @angular/platform-browser@^18 \
-            @angular/platform-browser-dynamic@^18 \
-            @angular/router@^18 \
-            @angular-devkit/build-angular@^18 \
-            @angular/cli@^18 \
-            @angular/compiler-cli@^18 \
-            typescript@~5.5.4
+          npm pkg set \
+            'dependencies.@angular/animations=^18.0.0' \
+            'dependencies.@angular/common=^18.0.0' \
+            'dependencies.@angular/compiler=^18.0.0' \
+            'dependencies.@angular/core=^18.0.0' \
+            'dependencies.@angular/forms=^18.0.0' \
+            'dependencies.@angular/platform-browser=^18.0.0' \
+            'dependencies.@angular/platform-browser-dynamic=^18.0.0' \
+            'dependencies.@angular/router=^18.0.0' \
+            'devDependencies.@angular-devkit/build-angular=^18.0.0' \
+            'devDependencies.@angular/cli=^18.0.0' \
+            'devDependencies.@angular/compiler-cli=^18.0.0' \
+            'devDependencies.typescript=~5.5.4'
+          npm install
 
       - name: Run Angular CLI 18 migrations
         run: |
