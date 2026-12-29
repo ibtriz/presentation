@@ -41,11 +41,31 @@ jobs:
       - name: Install current dependencies
         run: npm ci
 
-      - name: Install an isolated Angular CLI 18
-        run: npm install --prefix "$RUNNER_TEMP/angular-cli18" --no-save @angular/cli@^18
+      - name: Install Angular 18 packages without invoking the latest CLI
+        run: |
+          npm install \
+            @angular/animations@^18 \
+            @angular/common@^18 \
+            @angular/compiler@^18 \
+            @angular/core@^18 \
+            @angular/forms@^18 \
+            @angular/platform-browser@^18 \
+            @angular/platform-browser-dynamic@^18 \
+            @angular/router@^18 \
+            @angular-devkit/build-angular@^18 \
+            @angular/cli@^18 \
+            @angular/compiler-cli@^18 \
+            typescript@~5.5.4
 
-      - name: Upgrade Angular 17 to 18 using the isolated CLI 18
-        run: node "$RUNNER_TEMP/angular-cli18/node_modules/@angular/cli/bin/ng.js" update @angular/cli@^18 @angular/core@^18 --allow-dirty
+      - name: Run Angular CLI 18 migrations
+        run: |
+          CLI_VERSION=$(node -p "require('./node_modules/@angular/cli/package.json').version")
+          npx ng update @angular/cli --migrate-only --from=17.3.17 --to="$CLI_VERSION" --allow-dirty
+
+      - name: Run Angular core 18 migrations
+        run: |
+          CORE_VERSION=$(node -p "require('./node_modules/@angular/core/package.json').version")
+          npx ng update @angular/core --migrate-only --from=17.3.12 --to="$CORE_VERSION" --allow-dirty
 
       - name: Switch to Node.js 22 for Angular 19 through 22
         uses: actions/setup-node@v7
