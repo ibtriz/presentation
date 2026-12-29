@@ -31,6 +31,11 @@ jobs:
       # No package-lock.json exists yet, so npm ci is not available.
       - name: Install dependencies
         run: npm install
+      - name: Audit dependencies (diagnostic)
+        continue-on-error: true
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities, advisories:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==='string'?x:{name:x.name,title:x.title,url:x.url,range:x.range})}))},null,2))"
       - name: Build Angular production bundle
         run: npm run build
       - name: Run Cypress end-to-end tests
