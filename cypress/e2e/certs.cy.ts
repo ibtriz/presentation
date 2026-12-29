@@ -7,9 +7,9 @@ describe('Achievements and professional development', () => {
   });
 
   it('distinguishes a certification from a mentorship program', () => {
-    cy.get('#achievements .achievement').eq(0).should('contain.text', 'concluído');
-    cy.get('#achievements .achievement').eq(1).should('contain.text', 'em andamento');
-    cy.get('#achievements .achievement').eq(2).should('contain.text', 'desenvolvimento profissional');
+    cy.get('#achievements [data-status="completed"]').should('have.length', 1);
+    cy.get('#achievements [data-status="in-progress"]').should('have.length', 1);
+    cy.get('#achievements [data-status="development"]').should('have.length', 1);
   });
 
   it('translates achievement statuses to English', () => {
