@@ -11,25 +11,28 @@
     "deploy": "ng build && npx angular-cli-ghpages --dir=dist/portfolio/browser -n \"Beatriz\" -e \"2205252@aluno.univesp.br\""
   },
   "dependencies": {
-    "@angular/animations": "^17.0.0",
-    "@angular/common": "^17.0.0",
-    "@angular/compiler": "^17.0.0",
-    "@angular/core": "^17.0.0",
-    "@angular/forms": "^17.0.0",
-    "@angular/platform-browser": "^17.0.0",
-    "@angular/platform-browser-dynamic": "^17.0.0",
-    "@angular/router": "^17.0.0",
+    "@angular/animations": "^22.3.4",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-browser-dynamic": "^22.3.4",
+    "@angular/router": "^22.3.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "zone.js": "~0.14.0"
+    "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^17.0.0",
-    "@angular/cli": "^17.0.0",
-    "@angular/compiler-cli": "^17.0.0",
-    "angular-cli-ghpages": "^1.0.7",
-    "cypress": "^13.0.0",
-    "start-server-and-test": "^2.0.0",
-    "typescript": "~5.2.0"
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "angular-cli-ghpages": "^3.1.2",
+    "cypress": "^16.7.0",
+    "start-server-and-test": "^3.0.13",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22.22.3"
   }
 }
