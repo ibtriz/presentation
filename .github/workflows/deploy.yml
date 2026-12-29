@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Test and build
+    name: Testes e build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -45,7 +45,7 @@ jobs:
           path: dist/portfolio/browser
 
   deploy:
-    name: Publish
+    name: Publicação
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest

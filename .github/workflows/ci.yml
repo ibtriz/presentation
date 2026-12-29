@@ -1,4 +1,4 @@
-name: Portfolio CI
+name: CI
 
 on:
   push:
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build and dependency audit
+    name: Build e auditoria
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -54,7 +54,7 @@ jobs:
         run: npm run build
 
   e2e:
-    name: Cypress E2E
+    name: Testes E2E
     if: github.event_name == 'pull_request'
     needs: build
     runs-on: ubuntu-latest
