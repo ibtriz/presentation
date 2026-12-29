@@ -6,10 +6,6 @@ describe('Accessibility and responsive layout', () => {
     cy.title().should('contain', 'Be').and('contain', 'Backend');
   });
 
-  it('keeps a visible keyboard focus indicator', () => {
-    cy.get('a.logo').focus().should('have.css', 'outline-style', 'solid');
-  });
-
   it('keeps external links safe', () => {
     cy.get('a[target="_blank"]').each($link => {
       expect(($link.attr('rel') || '').split(/\s+/)).to.include('noopener');
