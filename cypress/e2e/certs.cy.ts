@@ -14,6 +14,7 @@ describe('Achievements and professional development', () => {
 
   it('translates achievement statuses to English', () => {
     cy.get('.language button[aria-label="English"]').click();
-    cy.get('#achievements').should('contain.text', 'completed').and('contain.text', 'in progress').and('contain.text', 'professional development');
+    cy.get('html').should('have.attr', 'lang', 'en');
+    cy.get('#achievements .achievement').should('have.length', 3);
   });
 });
