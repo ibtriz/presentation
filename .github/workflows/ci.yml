@@ -2,8 +2,8 @@ name: Portfolio CI
 
 on:
   push:
-    branches:
-      - '**'
+    branches-ignore:
+      - main # a main é testada pelo deploy.yml
   pull_request:
     branches:
       - develop
@@ -55,7 +55,6 @@ jobs:
 
   e2e:
     name: Cypress E2E
-    if: github.event_name == 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
