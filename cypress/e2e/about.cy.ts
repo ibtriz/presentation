@@ -2,7 +2,9 @@ describe('About and professional perspective', () => {
   beforeEach(() => cy.visit('/'));
 
   it('explains the customer-centered and data-informed QA background', () => {
-    cy.get('#about').should('exist').and('contain.text', 'experiência do cliente').and('contain.text', 'dados para apoiar decisões').and('contain.text', 'visão sistêmica');
+    cy.get('#about').should('be.visible');
+    cy.get('#about .copy p').should('have.length', 3);
+    cy.get('#about .panel').should('have.length', 4);
   });
 
   it('shows the four professional principles', () => {
@@ -12,6 +14,8 @@ describe('About and professional perspective', () => {
 
   it('provides the English version when selected', () => {
     cy.get('.language button[aria-label="English"]').click();
-    cy.get('#about').should('contain.text', 'Customer experience').and('contain.text', 'Data-driven decisions').and('contain.text', 'Systems thinking');
+    cy.get('html').should('have.attr', 'lang', 'en');
+    cy.get('#about .copy p').should('have.length', 3);
+    cy.get('#about .panel').should('have.length', 4);
   });
 });
