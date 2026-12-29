@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout migration branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: feature/bilingual-engineering-storytelling
           fetch-depth: 0
@@ -33,7 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Install Node.js compatible with Angular 17 and 18
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 20.19.0
           cache: npm
@@ -45,7 +45,7 @@ jobs:
         run: npx ng update @angular/cli@^18 @angular/core@^18 --allow-dirty
 
       - name: Switch to Node.js 22 for Angular 19 through 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22.22.3
           cache: npm
