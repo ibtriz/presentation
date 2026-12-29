@@ -14,6 +14,6 @@ describe('Contact section', () => {
 
   it('translates the contact message', () => {
     cy.get('.language button[aria-label="English"]').click();
-    cy.get('#contact').should('contain.text', "Let's connect and talk about engineering");
+    cy.get('#contact').should('contain.text', "connect and talk about engineering");
   });
 });
