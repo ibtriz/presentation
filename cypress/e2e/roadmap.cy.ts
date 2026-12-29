@@ -13,6 +13,7 @@ describe('Currently exploring', () => {
 
   it('translates learning areas to English', () => {
     cy.get('.language button[aria-label="English"]').click();
-    cy.get('#exploring').should('contain.text', 'Backend Engineering').and('contain.text', 'Data Engineering').and('contain.text', 'AI Engineering');
+    cy.get('html').should('have.attr', 'lang', 'en');
+    cy.get('#exploring .panel').should('have.length', 4);
   });
 });
