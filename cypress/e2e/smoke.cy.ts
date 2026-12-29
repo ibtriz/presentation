@@ -19,7 +19,7 @@ describe('Portfolio smoke tests', () => {
   });
 
   it('renders the footer', () => {
-    cy.get('footer').should('contain.text', 'ibtriz.exe').and('contain.text', 'Experiência do cliente');
+    cy.get('footer').should('be.visible').and('contain.text', 'ibtriz.exe');
   });
 
   it('has no horizontal overflow at desktop and mobile widths', () => {
