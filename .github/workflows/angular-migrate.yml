@@ -41,8 +41,8 @@ jobs:
       - name: Install current dependencies
         run: npm ci
 
-      - name: Upgrade Angular 17 to 18
-        run: npx ng update @angular/cli@^18 @angular/core@^18 --allow-dirty
+      - name: Upgrade Angular 17 to 18 with an explicitly pinned CLI
+        run: npx --yes --package=@angular/cli@^18 ng update @angular/cli@^18 @angular/core@^18 --allow-dirty
 
       - name: Switch to Node.js 22 for Angular 19 through 22
         uses: actions/setup-node@v7
