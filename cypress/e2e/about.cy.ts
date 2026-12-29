@@ -1,39 +1,17 @@
-// cypress/e2e/about.cy.ts
-describe('About Section', () => {
+describe('About and professional perspective', () => {
   beforeEach(() => cy.visit('/'));
 
-  it('seção about existe no DOM', () => {
-    cy.get('[data-cy="about-section"]').should('exist');
+  it('explains the customer-centered and data-informed QA background', () => {
+    cy.get('#about').should('exist').and('contain.text', 'experiência do cliente').and('contain.text', 'dados para apoiar decisões').and('contain.text', 'visão sistêmica');
   });
 
-  it('terminal block exibe role e company corretos', () => {
-    cy.get('[data-cy="about-section"]').scrollIntoView();
-    cy.get('[data-cy="about-terminal"]')
-      .should('contain.text', 'QA Automation Engineer')
-      .and('contain.text', 'Itaú Unibanco')
-      .and('contain.text', 'mobile · auth · digital security');
+  it('shows the four professional principles', () => {
+    cy.get('#about .panel').should('have.length', 4);
+    cy.get('#about').should('contain.text', 'Experiência do cliente').and('contain.text', 'Decisões orientadas por dados').and('contain.text', 'Visão sistêmica').and('contain.text', 'Evolução contínua');
   });
 
-  it('terminal block exibe mensagem de shift-left', () => {
-    cy.get('[data-cy="about-section"]').scrollIntoView();
-    cy.get('[data-cy="about-terminal"]').should('contain.text', 'shift-left or shift regret');
-  });
-
-  it('lista de mindset contém os 5 princípios', () => {
-    cy.get('[data-cy="about-section"]').scrollIntoView();
-    cy.get('[data-cy="about-mindset"] .mindset-list li').should('have.length', 5);
-  });
-
-  it('mindset inclui Shift-left e Arquitetura', () => {
-    cy.get('[data-cy="about-section"]').scrollIntoView();
-    cy.get('[data-cy="about-mindset"]')
-      .should('contain.text', 'Shift-left')
-      .and('contain.text', 'Arquitetura primeiro')
-      .and('contain.text', 'Observabilidade');
-  });
-
-  it('reveal animation dispara ao scroll', () => {
-    cy.get('[data-cy="about-terminal"]').scrollIntoView({ duration: 400 });
-    cy.get('[data-cy="about-terminal"]').should('have.class', 'visible');
+  it('provides the English version when selected', () => {
+    cy.get('.language button[aria-label="English"]').click();
+    cy.get('#about').should('contain.text', 'Customer experience').and('contain.text', 'Data-driven decisions').and('contain.text', 'Systems thinking');
   });
 });

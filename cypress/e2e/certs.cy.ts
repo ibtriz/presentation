@@ -1,56 +1,19 @@
-// cypress/e2e/certs.cy.ts
-describe('Certifications Section', () => {
+describe('Achievements and professional development', () => {
   beforeEach(() => cy.visit('/'));
 
-  it('seção certs existe', () => {
-    cy.get('[data-cy="certs-section"]').should('exist');
-    cy.get('#certs').should('exist');
+  it('shows completed, in-progress and professional-development entries', () => {
+    cy.get('#achievements .achievement').should('have.length', 3);
+    cy.get('#achievements').should('contain.text', 'GitHub Foundations').and('contain.text', 'AWS Cloud Practitioner').and('contain.text', 'AWS She Builds Mentorship Program');
   });
 
-  it('lista 6 certificações', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-list"] .cert-item').should('have.length', 6);
+  it('distinguishes a certification from a mentorship program', () => {
+    cy.get('#achievements .achievement').eq(0).should('contain.text', 'concluído');
+    cy.get('#achievements .achievement').eq(1).should('contain.text', 'em andamento');
+    cy.get('#achievements .achievement').eq(2).should('contain.text', 'desenvolvimento profissional');
   });
 
-  it('GitHub Foundations está marcado como done', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-item-0"]').should('contain.text', 'GitHub Foundations');
-    cy.get('[data-cy="cert-status-0"]')
-      .should('have.class', 'done')
-      .and('contain.text', '✓');
-  });
-
-  it('AWS Cloud Practitioner está marcado como active/now', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-item-1"]').should('contain.text', 'AWS Cloud Practitioner');
-    cy.get('[data-cy="cert-status-1"]').should('have.class', 'active');
-  });
-
-  it('ISTQB CTFL v4.0 está como pending', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-item-2"]').should('contain.text', 'ISTQB CTFL v4.0');
-    cy.get('[data-cy="cert-status-2"]').should('have.class', 'pending');
-  });
-
-  it('AWS Solutions Architect Associate está presente', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-list"]').should('contain.text', 'AWS Solutions Architect Associate');
-  });
-
-  it('ISTQB CTAL-TAE está presente', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-list"]').should('contain.text', 'ISTQB CTAL-TAE');
-  });
-
-  it('cert item com "in progress" tem tag com classe current', () => {
-    cy.get('[data-cy="certs-section"]').scrollIntoView();
-    cy.get('[data-cy="cert-item-1"] .cert-tag')
-      .should('have.class', 'current')
-      .and('contain.text', 'in progress');
-  });
-
-  it('reveal animation ativa ao scroll', () => {
-    cy.get('[data-cy="cert-item-0"]').scrollIntoView({ duration: 400 });
-    cy.get('[data-cy="cert-item-0"]').should('have.class', 'visible');
+  it('translates achievement statuses to English', () => {
+    cy.get('.language button[aria-label="English"]').click();
+    cy.get('#achievements').should('contain.text', 'completed').and('contain.text', 'in progress').and('contain.text', 'professional development');
   });
 });

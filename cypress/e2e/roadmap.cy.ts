@@ -1,63 +1,18 @@
-// cypress/e2e/roadmap.cy.ts
-describe('Roadmap Section', () => {
+describe('Currently exploring', () => {
   beforeEach(() => cy.visit('/'));
 
-  it('seção roadmap existe', () => {
-    cy.get('[data-cy="roadmap-section"]').should('exist');
-    cy.get('#roadmap').should('exist');
+  it('replaces the old progress roadmap with learning areas', () => {
+    cy.get('#exploring').should('exist');
+    cy.get('#exploring .panel').should('have.length', 4);
+    cy.get('#exploring').should('contain.text', 'Backend Engineering').and('contain.text', 'Engenharia de Dados').and('contain.text', 'Cloud & DevOps').and('contain.text', 'Engenharia de IA');
   });
 
-  it('renderiza 6 itens no roadmap', () => {
-    cy.get('[data-cy="roadmap-section"]').scrollIntoView();
-    cy.get('[data-cy="roadmap-grid"] .road-item').should('have.length', 6);
+  it('does not display fabricated progress percentages', () => {
+    cy.get('#exploring').should('not.contain.text', '%').and('not.contain.text', '100%');
   });
 
-  it('primeiro item é Contract Testing com Pact', () => {
-    cy.get('[data-cy="roadmap-section"]').scrollIntoView();
-    cy.get('[data-cy="roadmap-item-0"]')
-      .should('contain.text', 'Contract Testing')
-      .and('contain.text', 'Pact');
-  });
-
-  it('segundo item é Mutation Testing', () => {
-    cy.get('[data-cy="roadmap-section"]').scrollIntoView();
-    cy.get('[data-cy="roadmap-item-1"]')
-      .should('contain.text', 'Mutation Testing')
-      .and('contain.text', 'PIT');
-  });
-
-  it('terceiro item é Java para Automação', () => {
-    cy.get('[data-cy="roadmap-section"]').scrollIntoView();
-    cy.get('[data-cy="roadmap-item-2"]')
-      .should('contain.text', 'Java para Automação')
-      .and('contain.text', 'RestAssured');
-  });
-
-  it('último item é Digital Bank Quality Platform com ★', () => {
-    cy.get('[data-cy="roadmap-section"]').scrollIntoView();
-    cy.get('[data-cy="roadmap-item-5"]')
-      .should('contain.text', 'Digital Bank Quality Platform');
-    cy.get('[data-cy="roadmap-pct-5"]').should('contain.text', '★');
-  });
-
-  it('percentuais são números válidos ou ★', () => {
-    for (let i = 0; i < 6; i++) {
-      cy.get(`[data-cy="roadmap-pct-${i}"]`)
-        .invoke('text')
-        .then(t => t.replace(/\s/g, ''))
-        .should('match', /^(\d+%|★)$/);
-    }
-  });
-
-
-
-
-  it('barras de progresso animam ao entrar na viewport', () => {
-  cy.get('[data-cy="roadmap-item-0"]').scrollIntoView();
-  cy.get('[data-cy="roadmap-item-0"] .road-bar-fill')
-    .should($el => {
-      const height = parseFloat($el.css('height'));
-      expect(height).to.be.greaterThan(0);
-  });
+  it('translates learning areas to English', () => {
+    cy.get('.language button[aria-label="English"]').click();
+    cy.get('#exploring').should('contain.text', 'Backend Engineering').and('contain.text', 'Data Engineering').and('contain.text', 'AI Engineering');
   });
 });
