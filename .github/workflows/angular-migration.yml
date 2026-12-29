@@ -1,0 +1,70 @@
+name: Angular Migration Validation
+
+on:
+  push:
+    branches:
+      - feature/bilingual-engineering-storytelling
+
+permissions:
+  contents: read
+
+concurrency:
+  group: angular-migration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  migrate-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.0
+          cache: npm
+
+      - name: Install current dependencies
+        run: npm ci
+
+      - name: Migrate Angular 17 to 18
+        run: npx ng update @angular/core@18 @angular/cli@18 --allow-dirty
+
+      - name: Migrate Angular 18 to 19
+        run: npx ng update @angular/core@19 @angular/cli@19 --allow-dirty
+
+      - name: Migrate Angular 19 to 20
+        run: npx ng update @angular/core@20 @angular/cli@20 --allow-dirty
+
+      - name: Migrate Angular 20 to 21
+        run: npx ng update @angular/core@21 @angular/cli@21 --allow-dirty
+
+      - name: Install migrated dependencies from lockfile
+        run: npm ci
+
+      - name: Build Angular production bundle
+        run: npm run build
+
+      - name: Run Cypress end-to-end tests
+        run: npm run test:e2e
+
+      - name: Generate dependency audit
+        if: always()
+        run: npm audit --json > npm-audit.json || true
+
+      - name: Capture migration patch
+        if: always()
+        run: git diff --binary > angular-migration.patch
+
+      - name: Upload migration artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: angular-21-migration
+          path: |
+            angular-migration.patch
+            npm-audit.json
+          if-no-files-found: warn
+          retention-days: 7
