@@ -1,0 +1,27 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches:
+      - feature/bilingual-engineering-storytelling
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Angular production build
+        run: npm run build
+      - name: Cypress end-to-end tests
+        run: npm run test:e2e
