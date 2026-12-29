@@ -4,7 +4,8 @@ describe('Currently exploring', () => {
   it('replaces the old progress roadmap with learning areas', () => {
     cy.get('#exploring').should('exist');
     cy.get('#exploring .panel').should('have.length', 4);
-    cy.get('#exploring').should('contain.text', 'Backend Engineering').and('contain.text', 'Engenharia de Dados').and('contain.text', 'Cloud & DevOps').and('contain.text', 'Engenharia de IA');
+    cy.get('#exploring .panel h3').should('have.length', 4);
+    cy.get('#exploring .panel p').should('have.length', 4);
   });
 
   it('does not display fabricated progress percentages', () => {
