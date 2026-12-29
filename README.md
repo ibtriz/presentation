@@ -1,6 +1,6 @@
 # Portfólio — Beatriz
 
-Portfólio pessoal de Beatriz, QA Engineer com foco em experiência do cliente, decisões orientadas por dados e visão sistêmica. O site apresenta sua trajetória, competências, projetos em planejamento e formas de contato, em português e inglês.
+Portfólio pessoal de Beatriz, engenheira de software com experiência em Quality Engineering e foco em Backend. O site apresenta sua trajetória, competências, projetos em planejamento e formas de contato, em inglês (padrão) e português.
 
 ## Tecnologias
 
@@ -54,7 +54,9 @@ O workflow em `.github/workflows/deploy.yml` executa os testes end-to-end e o bu
 
 ## Estrutura
 
-- `src/app/app.component.ts` — conteúdo principal, navegação e alternância de idioma.
+- `src/app/components/` — navegação e uma seção por componente.
+- `src/app/core/i18n/translations.ts` — todo o conteúdo em inglês e português.
+- `src/app/core/i18n/language.service.ts` — idioma ativo, persistência e metadados.
 - `src/styles.scss` — estilos globais.
 - `cypress/e2e/` — testes end-to-end.
 - `.github/workflows/` — automação de CI e publicação.
