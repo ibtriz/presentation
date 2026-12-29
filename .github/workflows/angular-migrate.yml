@@ -41,8 +41,11 @@ jobs:
       - name: Install current dependencies
         run: npm ci
 
-      - name: Upgrade Angular 17 to 18 with an explicitly pinned CLI
-        run: npx --yes --package=@angular/cli@^18 ng update @angular/cli@^18 @angular/core@^18 --allow-dirty
+      - name: Install an isolated Angular CLI 18
+        run: npm install --prefix "$RUNNER_TEMP/angular-cli18" --no-save @angular/cli@^18
+
+      - name: Upgrade Angular 17 to 18 using the isolated CLI 18
+        run: node "$RUNNER_TEMP/angular-cli18/node_modules/@angular/cli/bin/ng.js" update @angular/cli@^18 @angular/core@^18 --allow-dirty
 
       - name: Switch to Node.js 22 for Angular 19 through 22
         uses: actions/setup-node@v7
