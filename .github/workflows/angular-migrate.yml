@@ -38,23 +38,32 @@ jobs:
           node-version: 20.19.0
           cache: npm
 
-      - name: Set Angular 18 dependency versions
+      - name: Set Angular 18 dependency versions and resolve a clean dependency tree
         run: |
-          npm pkg set \
-            'dependencies.@angular/animations=^18.0.0' \
-            'dependencies.@angular/common=^18.0.0' \
-            'dependencies.@angular/compiler=^18.0.0' \
-            'dependencies.@angular/core=^18.0.0' \
-            'dependencies.@angular/forms=^18.0.0' \
-            'dependencies.@angular/platform-browser=^18.0.0' \
-            'dependencies.@angular/platform-browser-dynamic=^18.0.0' \
-            'dependencies.@angular/router=^18.0.0' \
-            'devDependencies.@angular-devkit/build-angular=^18.0.0' \
-            'devDependencies.@angular/cli=^18.0.0' \
-            'devDependencies.@angular/compiler-cli=^18.0.0' \
-            'devDependencies.typescript=~5.5.4'
+          node <<'NODE'
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const angular18 = {
+            '@angular/animations': '^18.0.0',
+            '@angular/common': '^18.0.0',
+            '@angular/compiler': '^18.0.0',
+            '@angular/core': '^18.0.0',
+            '@angular/forms': '^18.0.0',
+            '@angular/platform-browser': '^18.0.0',
+            '@angular/platform-browser-dynamic': '^18.0.0',
+            '@angular/router': '^18.0.0'
+          };
+          Object.assign(pkg.dependencies, angular18);
+          Object.assign(pkg.devDependencies, {
+            '@angular-devkit/build-angular': '^18.0.0',
+            '@angular/cli': '^18.0.0',
+            '@angular/compiler-cli': '^18.0.0',
+            'typescript': '~5.5.4'
+          });
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\\n');
+          NODE
+          rm -rf node_modules
           npm install
-
       - name: Run Angular CLI 18 migrations
         run: |
           CLI_VERSION=$(node -p "require('./node_modules/@angular/cli/package.json').version")
