@@ -1,0 +1,87 @@
+name: Angular major migration
+
+on:
+  push:
+    branches:
+      - feature/bilingual-engineering-storytelling
+    paths:
+      - .github/workflows/angular-migrate.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: angular-migration-feature-bilingual-engineering-storytelling
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Upgrade Angular 17 to 22
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/bilingual-engineering-storytelling
+          fetch-depth: 0
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Install Node.js compatible with Angular 17 and 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.0
+          cache: npm
+
+      - name: Install current dependencies
+        run: npm ci
+
+      - name: Upgrade Angular 17 to 18
+        run: npx ng update @angular/cli@^18 @angular/core@^18 --allow-dirty
+
+      - name: Switch to Node.js 22 for Angular 19 through 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.3
+          cache: npm
+
+      - name: Upgrade Angular 18 to 19
+        run: npx ng update @angular/cli@^19 @angular/core@^19 --allow-dirty
+
+      - name: Upgrade Angular 19 to 20
+        run: npx ng update @angular/cli@^20 @angular/core@^20 --allow-dirty
+
+      - name: Upgrade Angular 20 to 21
+        run: npx ng update @angular/cli@^21 @angular/core@^21 --allow-dirty
+
+      - name: Upgrade Angular 21 to 22
+        run: npx ng update @angular/cli@^22 @angular/core@^22 --allow-dirty
+
+      - name: Install final dependency tree
+        run: npm install
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Run Cypress end-to-end tests
+        run: npm run test:e2e
+
+      - name: Generate dependency audit summary
+        if: always()
+        continue-on-error: true
+        run: |
+          npm audit --json > npm-audit-after-migration.json || true
+          node -e "const a=require('./npm-audit-after-migration.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities,null,2))"
+
+      - name: Commit successful migration
+        if: success()
+        run: |
+          git add -A -- . ':(exclude)relatorio-desempenho-2025.md'
+          git diff --cached --quiet && { echo "No migration changes to commit."; exit 1; }
+          git commit -m "chore(angular): migrate to Angular 22"
+          git push origin HEAD:feature/bilingual-engineering-storytelling
