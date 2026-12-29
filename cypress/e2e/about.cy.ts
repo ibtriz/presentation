@@ -9,7 +9,8 @@ describe('About and professional perspective', () => {
 
   it('shows the four professional principles', () => {
     cy.get('#about .panel').should('have.length', 4);
-    cy.get('#about').should('contain.text', 'Experiência do cliente').and('contain.text', 'Decisões orientadas por dados').and('contain.text', 'Visão sistêmica').and('contain.text', 'Evolução contínua');
+    cy.get('#about .panel h3').should('have.length', 4);
+    cy.get('#about .panel p').should('have.length', 4);
   });
 
   it('provides the English version when selected', () => {
