@@ -1,4 +1,4 @@
-const sections = ['about', 'journey', 'focus', 'projects', 'toolkit', 'contact'];
+const sections = ['about', 'focus', 'projects', 'toolkit', 'contact'];
 
 describe('Navigation', () => {
   beforeEach(() => cy.visit('/presentation/'));

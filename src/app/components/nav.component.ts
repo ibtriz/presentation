@@ -2,7 +2,7 @@ import { Component, DestroyRef, ElementRef, Injector, afterNextRender, inject, s
 import { LanguageService } from '../core/i18n/language.service';
 import { Language } from '../core/i18n/translations';
 
-const SECTIONS = ['about', 'journey', 'focus', 'projects', 'toolkit', 'contact'] as const;
+const SECTIONS = ['about', 'focus', 'projects', 'toolkit', 'contact'] as const;
 
 @Component({
   selector: 'app-nav',
