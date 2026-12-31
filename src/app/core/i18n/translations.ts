@@ -8,7 +8,7 @@ const en = {
   },
   nav: {
     skip: 'Skip to content', label: 'Main navigation', menu: 'Menu', language: 'Language',
-    links: { about: 'About', journey: 'Journey', focus: 'Focus', projects: 'Projects', toolkit: 'Toolkit', contact: 'Contact' },
+    links: { about: 'About', focus: 'Focus', projects: 'Projects', toolkit: 'Toolkit', contact: 'Contact' },
   },
   hero: {
     role: 'Software Engineer · Backend Java & Data',
@@ -23,14 +23,6 @@ const en = {
       { title: 'Backend', text: ['Clear APIs, well-modelled business rules and reliable persistence. I\'m deepening my Java, Spring Boot and SQL.'] },
       { title: 'Data', text: ['I want to understand the path data takes: ingestion, transformation, quality and delivery.'] },
       { title: 'How I think', text: ['I think about failures, contracts and edge cases from the design stage.'] },
-    ],
-  },
-  journey: {
-    eyebrow: 'journey', title: 'How I got here',
-    steps: [
-      { tag: 'Professional experience', title: 'Software quality', text: 'Software quality at Banco PAN and Itaú: APIs, integrations and financial systems.' },
-      { tag: 'Professional experience', title: 'Data analysis', text: 'Data analysis at Itaú: dashboards and reports.' },
-      { tag: 'Current focus · learning', title: 'Backend Java', text: 'Today: building my Java backend foundation.' },
     ],
   },
   focus: {
@@ -99,7 +91,7 @@ const pt: Content = {
   },
   nav: {
     skip: 'Ir para o conteúdo', label: 'Navegação principal', menu: 'Menu', language: 'Idioma',
-    links: { about: 'Sobre', journey: 'Trajetória', focus: 'Foco', projects: 'Projetos', toolkit: 'Ferramentas', contact: 'Contato' },
+    links: { about: 'Sobre', focus: 'Foco', projects: 'Projetos', toolkit: 'Ferramentas', contact: 'Contato' },
   },
   hero: {
     role: 'Engenheira de Software · Backend Java & Dados',
@@ -114,14 +106,6 @@ const pt: Content = {
       { title: 'Backend', text: ['APIs claras, regras de negócio bem modeladas e persistência confiável. Estou aprofundando Java, Spring Boot e SQL.'] },
       { title: 'Dados', text: ['Quero entender o caminho do dado: ingestão, transformação, qualidade e disponibilização.'] },
       { title: 'Como penso', text: ['Penso em falhas, contratos e casos de borda desde o desenho.'] },
-    ],
-  },
-  journey: {
-    eyebrow: 'trajetória', title: 'Como cheguei até aqui',
-    steps: [
-      { tag: 'Experiência profissional', title: 'Qualidade de software', text: 'Qualidade de software no Banco PAN e no Itaú: APIs, integrações e sistemas financeiros.' },
-      { tag: 'Experiência profissional', title: 'Análise de dados', text: 'Análise de dados no Itaú: dashboards e relatórios.' },
-      { tag: 'Foco atual · em aprendizado', title: 'Backend Java', text: 'Hoje: construindo minha base em Backend Java.' },
     ],
   },
   focus: {
