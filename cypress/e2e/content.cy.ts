@@ -15,7 +15,7 @@ describe('Content', () => {
 
   it('separates the four toolkit levels', () => {
     cy.get('#toolkit .grid .panel').should('have.length', 4);
-    cy.get('#toolkit [data-status]').should('have.length', 3);
+    cy.get('#toolkit [data-status]').should('have.length', 4);
   });
 
   it('links only to the verified profiles, safely', () => {

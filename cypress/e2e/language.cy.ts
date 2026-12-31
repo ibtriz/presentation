@@ -3,7 +3,7 @@ describe('Language', () => {
 
   it('shows English on first access', () => {
     cy.get('html').should('have.attr', 'lang', 'en');
-    cy.title().should('eq', 'Beatriz Francelino · Backend Engineer');
+    cy.title().should('eq', 'Beatriz Francelino · Software Engineer · Backend Java & Data');
     cy.get('.hero .statement').should('contain.text', 'Thinking in systems');
   });
 
@@ -13,10 +13,10 @@ describe('Language', () => {
       cy.get('.language button[aria-label="Português"]').click();
       cy.get('html').should('have.attr', 'lang', 'pt-BR');
       cy.title().should('contain', 'Engenheira de Software');
-      cy.get('meta[name="description"]').should('have.attr', 'content').and('contain', 'Engenheira');
+      cy.get('meta[name="description"]').should('have.attr', 'content').and('contain', 'Portfólio');
       cy.get('.hero .statement').should('contain.text', 'Pensando em sistemas');
       cy.get('#projects').should('contain.text', 'Planejado');
-      cy.get('footer').should('contain.text', 'para Backend');
+      cy.get('footer').should('contain.text', 'Backend Java & Dados');
       headings().should(portuguese => portuguese.forEach((text, i) => expect(text).not.to.eq(english[i])));
       cy.get('.language button[aria-label="English"]').click();
       headings().should('deep.equal', english);
