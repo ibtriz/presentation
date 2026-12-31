@@ -13,7 +13,7 @@ import { LanguageService } from '../core/i18n/language.service';
           <li>
             <p class="tag">{{ step.tag }}</p>
             <h3>{{ step.title }}</h3>
-            <ul class="bullets">@for (item of step.items; track item) { <li>{{ item }}</li> }</ul>
+            <p>{{ step.text }}</p>
           </li>
         }
       </ol>
